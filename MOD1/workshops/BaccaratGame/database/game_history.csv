@@ -1,0 +1,4 @@
+Player,Player,Player,Player,Banker,Player
+Player,Banker,Banker,Banker,Player,Player
+Banker,Tie,Player,Banker,Banker,Tie
+Banker,Player,Banker,Banker,Banker,Banker

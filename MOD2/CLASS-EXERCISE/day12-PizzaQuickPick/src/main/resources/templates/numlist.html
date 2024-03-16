@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>numlist</title>
+  </head>
+  <body>
+    <h1>My list of random nums</h1>
+
+    <ul th:if="${#lists.size(randNums) > 0}">
+      <li th:each="n: ${randNums}"> <!--loop through each of the number in randNums list-->
+        <span th:text="${n}"></span> <!--the number-->
+    </li>
+    </ul>
+
+    <h3 th:unless="${#lists.size(randNums) > 0}">
+        You have not generated any random numbers
+    </h3>
+
+    <h5>
+      <a href="/gen_nums.html">More random numbers</a>
+    </h5>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="/cart2" method="post" th:object="${item}">
+        tr>
+        Item:
+    <input type="text" name="name" th:field="*{name}">
+    <span th:if="${#fields.hasErrors('name')}" th:each="${#fields.hasErrors('name')}" th:text="${err}"></span>
+    
+</tr>
+
+<tr>
+    Quantity:
+    <input type="number" name="quantity" th:field="*{quantity}">
+    <span th:if="${#fields.hasErrors('quantity')}" th:each="${#fields.hasErrors('quantity')}" th:text="${err}" th:errorclass="error"></span>
+</tr>
+    <button type="submit">Add</button>
+
+
+
+    </form>
+
+
+    <div th:if="${#fields.hasErrors('global')}" >
+        <span th:errors="*{global}"></span>
+    </div>
+</body>
+</html>

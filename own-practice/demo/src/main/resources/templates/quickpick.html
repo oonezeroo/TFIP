@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Quickpick</h1>
+
+    <form action="/quickpick" method="post" th:object="${quickpick}">
+        <table>
+            <tr>
+                <td>
+                    <label for="item">StartNum</label>
+                    <input type="text" th:field="*{startNum}">
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="item">EndNum</label>
+                    <input type="text" th:field="*{endNum}">
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="item">Count</label>
+                    <input type="text" th:field="*{count}">
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <button type="submit">Generate</button>
+                </td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html>

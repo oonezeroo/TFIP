@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Shopping cart with hidden form</h1>
+    <form action="@{/cart}" method="post" th:object="${item}">
+        <input type="hidden" name="_cart">
+
+        <table>
+        <tr>
+            <td>
+                <label for="Item" >Item: </label>
+                    <input type="text" name="item" th:field="*{item}" required/>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <label for="Quantity" > Quantity:</label>
+                    <input type="number" name="quantity" th:field="*{quantity}" min="1">
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <button type="submit">Add</button>
+            </td>
+        </tr>
+    </table>
+    </form>
+</body>
+</html>

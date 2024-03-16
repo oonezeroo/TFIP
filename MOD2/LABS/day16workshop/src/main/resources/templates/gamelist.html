@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Game Listing</h1>
+    <table>
+        <thead>
+        <tr>
+            <th>Game ID</th>
+            <th>Home Team</th>
+            <th>Opp Team</th>
+            <th>Venue</th>
+            <th>Game Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="game: ${games}">
+            <td th:text="${game.gameId}"></td>
+            <td th:text="${game.homeTeam}"></td>
+            <td th:text="${game.oppTeam}"></td>
+            <td th:text="${game.venue}"></td>
+            <td th:text="${#dates.format(game.gameDate, 'E, yyyy-MM-dd')}"></td>
+        </tr>
+    </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .image-container {
+            display: inline-block; /* Display images inline */
+            margin-right: 10px; /* Add some spacing between images */
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>Your list of <span th:text="${number}"> random numbers</span></h1>
+    </div>
+    <div th:each="n: ${urllist}" class="image-container">
+       
+        <img th:src="${n}" alt="number picture" style="width: 100px;">
+    
+    </div>
+</body>
+</html>
+
+

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quick Pick</title>
+  </head>
+  <body>
+    <h1>Quick picks</h1>
+
+    <h4 data-th-each="p: ${picks}"> <!--loop each of the number in picks list-->
+        <a data-th-href="@{/rnd/{i}(i=${p.count},startNum=${p.startNum},endNum=${p.endNum})}">
+
+            <!--@{...} means create a html link within template-->
+            <!--{i} is set as a path variable-->
+            <!--i=${p.count},startNum=${p.startNum},endNum=${p.endNum} are set as a query parameters-->
+            <!--these params are declared in the MODEL-->
+            <!--these are pluck in to the individual url for the number below-->
+            <span data-th-text="${p.count}"></span> random number 
+        </a>
+    </h4>
+  </body>
+</html>

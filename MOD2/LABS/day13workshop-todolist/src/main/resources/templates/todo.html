@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <form action="/todo" method="post" th:object="${todo}">
+      <table>
+        <tr>
+          <td>Task:</td>
+          <td>
+            <input type="text" size="30" th:field="*{task}" />
+
+            <span
+              data-th-if="${#fields.hasErrors('task')}"
+              data-th-errors="*{task}"
+              data-th-errorclass="error"
+            >
+            </span>
+          </td>
+        </tr>
+        <tr>
+          <td>Priority:</td>
+          <td>
+            <select th:field="*{priority}">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+            <span
+              data-th-if="${#fields.hasErrors('priority')}"
+              data-th-errors="*{priority}"
+              data-th-errorclass="error"
+            >
+            </span>
+          </td>
+        </tr>
+        <tr>
+          <td>Due Date:</td>
+          <td>
+            <input type="date" th:field="*{duedate}" />
+            <span
+              data-th-if="${#fields.hasErrors('duedate')}"
+              data-th-errors="*{duedate}"
+              data-th-errorclass="error"
+            >
+            </span>
+          </td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>
+            <button type="submit">Add</button>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <button type="submit" formaction="/close" formmethod="post">close</button>
+          </td>
+        </tr>
+      </table>
+    </form>
+
+    <div>
+      <h3 th:if="${#lists.isEmpty(todoList)}">No task yet</h3>
+    </div>
+
+    <div th:unless="${#lists.isEmpty(todoList)}">
+      <table>
+        <thead>
+          <tr>
+            <th>Task</th>
+            <th>Priority</th>
+            <th>Due Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="t : ${todoList}">
+            <td><span th:text="${t.task}"></span></td>
+            <td><span th:text="${t.priority}"></span></td>
+            <td><span th:text="${t.duedate}"></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quickpick generator</title>
+</head>
+<body>
+    <div>
+
+        <form th:action="@{/submit}" method="post">
+           startnum: <br><br>
+            <input type="number" name="startnum" min="1"><br>
+            endnum: <br><br>
+            <input type="number" name="endnum" max="100"><br>
+            count: <br><br>
+            <input type="number" name="count" min="1"><br><br>
+            <button type="submit">Submit</button>
+        </form>
+
+    </div>
+</body>
+</html>

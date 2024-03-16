@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>
+        sets
+    </h1>
+
+    <ul th:if="${#lists.size(listofnum) > 0}">
+        <li th:each="s: ${listofnum}">
+            <a th:href="@{/{count}(count=${s.count},startNum=${s.startNum},endNum=${s.endNum})}" ><span>set </span><span th:text="${s.count}"></span></a>
+        </li>
+    </ul>
+
+
+</body>
+</html>

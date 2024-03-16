@@ -1,0 +1,1 @@
+java -cp target/mailmerge-practice-1.0-SNAPSHOT.jar sg.edu.nus.iss.App data.csv mailmerge.txt
