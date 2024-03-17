@@ -8,6 +8,7 @@ import org.springframework.data.redis.connection.jedis.JedisClientConfiguration;
 import org.springframework.data.redis.connection.jedis.JedisConnectionFactory;
 import org.springframework.data.redis.core.HashOperations;
 import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.data.redis.serializer.GenericToStringSerializer;
 import org.springframework.data.redis.serializer.JdkSerializationRedisSerializer;
 import org.springframework.data.redis.serializer.StringRedisSerializer;
 
@@ -68,12 +69,17 @@ public class RedisConfig {
         // template.setValueSerializer(new StringRedisSerializer());
         // template.setHashKeySerializer(new StringRedisSerializer());
         // template.setHashValueSerializer(new StringRedisSerializer());
+
         template.setKeySerializer(new StringRedisSerializer());
-        
         template.setValueSerializer(new JdkSerializationRedisSerializer());
         template.setHashKeySerializer(new StringRedisSerializer());
-   
         template.setHashValueSerializer(new JdkSerializationRedisSerializer());
+
+        // template.setKeySerializer(new StringRedisSerializer());
+        // template.setValueSerializer(new GenericToStringSerializer<>(Game.class));
+        // template.setHashKeySerializer(new StringRedisSerializer());
+        // template.setHashValueSerializer(new GenericToStringSerializer<>(Game.class));
+
 
 
         return template;

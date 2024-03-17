@@ -80,7 +80,19 @@ public class CartController {
          ObjectError objErr = new ObjectError("globalError", "This error belongs to the form");
          bindings.addError(objErr);
 
-      } else {
+      }  else if ("pear".equals(item.getName())) { // Check for "pear" input
+      System.out.printf(">>>> pear error");
+      FieldError pearError = new FieldError("item", "name", "We don't sell pear here");
+      bindings.addError(pearError);
+  
+      mav.addObject("item", item);
+      System.out.printf(">>>> sem validation item: %s\n", item);
+  
+      ObjectError objErr = new ObjectError("globalError", "This error belongs to the form");
+      bindings.addError(objErr);
+   }
+      
+      else {
          mav.addObject("item", new Item());
          cart.add(item);
       }
