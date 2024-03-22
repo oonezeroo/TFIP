@@ -1,5 +1,6 @@
 package nus.edu.iss.practicetest.controller;
 
+import java.util.Arrays;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,7 +33,9 @@ public class TodoController {
     public String showEntireList(Model model, HttpSession sess){
         List<Todo> todoList = todoRestController.getEntireList().getBody();
         model.addAttribute("todolist", todoList);
-        sess.getAttribute("fulname");
+        sess.getAttribute("fullname");
+        List<String> filters = Arrays.asList("Pending", "Started", "Progress", "Completed");
+        model.addAttribute("filter", filters);
         sess.getAttribute("age");
         return "listing";
     }

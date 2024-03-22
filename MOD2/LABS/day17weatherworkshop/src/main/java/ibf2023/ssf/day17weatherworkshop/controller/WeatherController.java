@@ -16,12 +16,13 @@ import com.fasterxml.jackson.databind.JsonMappingException;
 import ibf2023.ssf.day17weatherworkshop.model.Weather;
 import ibf2023.ssf.day17weatherworkshop.service.WeatherService;
 
+
 @Controller
 @RequestMapping
 public class WeatherController {
 
     @Autowired
-    WeatherService weatherService;
+    private WeatherService weatherService;
 
     @GetMapping("/get")
     public ModelAndView getWeatherInfo(@RequestParam String q) throws JsonMappingException, JsonProcessingException{
@@ -32,6 +33,10 @@ public class WeatherController {
         mav.addObject("weather", result);
         return mav;
     }
+
+
+ 
+
 
     
 }

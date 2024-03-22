@@ -35,11 +35,13 @@ public class WeatherService {
     public List<Weather> getWeather(String city) throws JsonMappingException, JsonProcessingException {
 
         ObjectMapper mapper = new ObjectMapper();
-        if (weatherRepo.getWeather(city) != null) {
+        if (!weatherRepo.getWeather(city).isEmpty()) {
             System.err.println("Yayyyy data coming from DB insteaddddddddd  " + weatherRepo.getWeather(city));
-            Weather weather = mapper.readValue(weatherRepo.getWeather(city), Weather.class);
             List<Weather> weatherList = new LinkedList<>();
-            weatherList.add(weather);
+            for (String jsonString : weatherRepo.getWeather(city)) {
+                Weather weather = mapper.readValue(jsonString, Weather.class);
+                weatherList.add(weather);
+            } 
             return weatherList;
         } else {
             return search(city);
@@ -54,13 +56,12 @@ public class WeatherService {
     public List<Weather> search(String city) throws JsonProcessingException {
 
         // build url
-        // format:
-        // https://api.openweathermap.org/data/2.5/weather?lat={lat}&lon={lon}&appid={API
-        // key}
+        // format: https://api.openweathermap.org/data/2.5/weather?lat={lat}&lon={lon}&appid={APIkey}
         String url = UriComponentsBuilder
                 .fromUriString(SEARCH_URL)
                 .queryParam("q", city.replaceAll(" ", "+"))
                 .queryParam("appid", apiKey)
+                .queryParam("units", "metric")
                 .toUriString();
 
         System.out.println("My api is callinggggggggggggg " + url);
@@ -72,7 +73,6 @@ public class WeatherService {
                 .build();
 
         // make call
-
         ResponseEntity<String> resp;
 
         try {
@@ -104,56 +104,26 @@ public class WeatherService {
         }
 
         JsonObject mainObj = data.getJsonObject("main");
-        String temp = String.format("%.1f", mainObj.getJsonNumber("temp").doubleValue() - 273.15);
+        String temp = String.format("%.1f", mainObj.getJsonNumber("temp").doubleValue());
 
         int id = data.getInt("id");
         String name = data.getString("name").replaceAll("\"", "");
 
         weatherList.add(new Weather(main, description, icon, temp, id, name));
 
-        // JsonObject weatherResp = reader.readObject();
-        // String main = "";
-        // String description = "";
-        // String icon = "";
-        // JsonArray weather = null;
-        // for (Map.Entry<String, JsonValue> elem : weatherResp.entrySet()) {
-        // weather = (JsonArray) weatherResp.get("weather");
-        // }
-        // JsonObject weatherDatas = null;
-        // for (JsonValue weatherData : weather) {
-        // weatherDatas = (JsonObject) weatherData;
-        // }
-        // for (int i = 0; i < weatherDatas.size(); i++) {
-        // main = (weatherDatas.get("main").toString()).replaceAll("\"", "");
-        // description = (weatherDatas.get("description").toString()).replaceAll("\"",
-        // "");
-        // icon = (weatherDatas.get("icon").toString()).replaceAll("\"", "");
-        // }
-        // Double tempKel = 0.0;
-        // String temp = "";
-        // JsonObject mainTempData = (JsonObject) weatherResp.get("main");
-        // for (Map.Entry<String, JsonValue> tempData : mainTempData.entrySet()) {
-        // tempKel = Double.parseDouble(mainTempData.get("temp").toString()) - 273.15;
-        // temp = tempKel.toString();
-        // }
-        // String cityName = weatherResp.get("name").toString();
-        // Weather allWeatherData = new Weather(main, description, icon, temp);
-        // weatherList.add(allWeatherData);
-        System.out.println("\nmy data from apiiiiiiiiiiii " + weatherList.toString());
-        addWeather(city, weatherList.getFirst());
+        System.out.println("\nmy data from apiiiiiiiiiiii \n" + weatherList.toString());
+        saveWeather(city, weatherList.getFirst());
         return weatherList;
-
     }
 
-    // ========================= save weather to redis
-    // ================================
+    // ========================= save weather to redis================================
 
-    public void addWeather(String city, Weather weather) throws JsonProcessingException {
+    public void saveWeather(String city, Weather weather) throws JsonProcessingException {
         ObjectMapper objectMapper = new ObjectMapper();
         String weatherJson = objectMapper.writeValueAsString(weather);
-        System.out.println("\n>>>>Turning java obj into stringggggggg " + weather);
-        weatherRepo.saveWeather(city, weatherJson);
-        System.out.println("weather saved to redissssssss!");
+        System.out.println("\n>>>>Turning java obj into stringggggggg \n" + weather);
+        weatherRepo.saveWeather(city.trim().toLowerCase().replaceAll("\\s+", ""), weatherJson);
+        System.out.println("\nweather saved to redissssssss!\n");
     }
 
 }

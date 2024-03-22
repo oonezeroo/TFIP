@@ -40,8 +40,8 @@
              <div class="container" style="padding: 30px;">
                 <label for="statusFilter"> Filter by status</label>
 
-                <select id="statusFilter" onchange="filterTask(this.value)">
-                    <option value="All">All</option>
+                <select id="statusFilter" th:each="filter: ${filters}">
+                    <option value="All" >All</option>
                     <option value="Pending">Pending</option>
                     <option value="Started">Started</option>
                     <option value="Progress">Progress</option>
@@ -58,6 +58,7 @@
                 <td th:text="${#dates.format(task.due_date, 'EEE, MM/dd/yyyy')}"></td>
                 <td th:text="${task.priority_level}"></td>
                 <td th:text="${task.status}"></td>
+                <td th:text="${filter.get('Pending') != null} ? ' ' : ${task.get('Pending')}"></td>
                 <td th:text="${#dates.format(task.created_at, 'EEE, MM/dd/yyyy')}"></td>
                 <td th:text="${#dates.format(task.updated_at, 'EEE, MM/dd/yyyy')}"></td>
             </tr>
