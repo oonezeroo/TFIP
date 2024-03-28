@@ -25,10 +25,31 @@ public class TodoRepo {
     }
 
 
+
     // add  and save one todo object in jsonstring format to redis
     public void saveTodo(String id, String todo){
         hashOps = template.opsForHash();
         hashOps.putIfAbsent(Util.DATABASE_KEY_HASHJSON, id, todo);
+    }
+
+
+    // delete by id
+    public void deleteTodo(String id){
+        hashOps = template.opsForHash();
+        hashOps.delete(Util.DATABASE_KEY_HASHJSON, id);
+    }
+
+    // get one todo
+    public String getOneTodo(String id){
+        hashOps = template.opsForHash();
+        return hashOps.get(Util.DATABASE_KEY_HASHJSON, id);
+    }
+
+
+    // update by id
+    public void updateTodo(String id, String updatedTodo){
+        hashOps = template.opsForHash();
+        hashOps.put(Util.DATABASE_KEY_HASHJSON, id, updatedTodo);
     }
 
 

@@ -6,11 +6,22 @@ public class Login {
 
     private String password;
 
+    private Attempt attempt;
 
-    
+  
 
     public Login() {
     }
+
+ 
+
+
+    public Login(String name, String password, Attempt attempt) {
+        this.name = name;
+        this.password = password;
+        this.attempt = attempt;
+    }
+
 
 
 
@@ -29,6 +40,22 @@ public class Login {
     public void setPassword(String password) {
         this.password = password;
     }
+
+
+
+
+    public Attempt getAttempt() {
+        return attempt;
+    }
+
+
+
+
+    public void setAttempt(Attempt attempt) {
+        this.attempt = attempt;
+    }
+
+    
 
     
 }

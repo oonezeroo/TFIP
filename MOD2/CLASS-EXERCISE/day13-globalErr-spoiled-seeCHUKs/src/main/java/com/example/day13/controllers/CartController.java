@@ -19,11 +19,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
 import com.example.day13.models.Item;
-import com.fasterxml.jackson.annotation.JsonCreator.Mode;
+
 
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
-import jakarta.validation.OverridesAttribute.List;
+
 
 @Controller
 @RequestMapping
@@ -40,11 +40,11 @@ public class CartController {
 
 
     @PostMapping(path = "/cart2")
-    public ModelAndView postCart2(@ModelAttribute @Valid Item item, BindingResult bingings) { // binging has to be
+    public ModelAndView postCart2(@ModelAttribute @Valid Item item, BindingResult bingings, HttpSession sess) { // binging has to be
                                                                                               // immediate after item,
                                                                                               // has to be last param
         ModelAndView mav = new ModelAndView("cart"); // pass in param is similar to setview()
-        
+        List<Item> cart = getCart(sess);
         // syntactic validation
         if (bingings.hasErrors()) {
             // System.out.println("has error");
@@ -103,6 +103,7 @@ public class CartController {
             cart = new LinkedList<>();
             sess.setAttribute("cart", cart);
         }
+        return cart;
     }
 
 }

@@ -19,12 +19,12 @@
 					<td>Password: </td>
 					<td> <input type="password" size="30" name="password" th:field="*{password}"> </td>
 				</tr>
-				<tr>
-					<td>Captcha: </td>
+				<tr th:if="${captcha}">
+					<td >Captcha: </td>
 					<td> 
 						<div>
 							<h5>Please complete the following captcha</h5>
-							number0 + number1 = <input type="number">
+						<span th:text="${operand1}"></span>	 + <span th:text="${operand2}"></span>= <input type="number">
 						</div>
 					</td>
 				</tr>
@@ -34,13 +34,15 @@
 				</tr>
 			</table>
 
+			<div data-th-if="${#fields.hasErrors('global')}">
+				<span data-th-errors="*{global}"></span>
+			 </div>
+
 		</form>
 
 		
 
-		<div>
-			<h4>You have 1 more attempt</h4>
-		</div>
+	
 
 		
 	</body>

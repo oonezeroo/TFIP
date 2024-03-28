@@ -1,6 +1,6 @@
 package nus.edu.iss.practicetest.model;
 
-import jakarta.validation.constraints.Min;
+
 import jakarta.validation.constraints.NotBlank;
 
 public class Login {
@@ -8,7 +8,7 @@ public class Login {
     @NotBlank
     private String login_name;
     
-    @Min(value = 11)
+    
     private int age;
 
 

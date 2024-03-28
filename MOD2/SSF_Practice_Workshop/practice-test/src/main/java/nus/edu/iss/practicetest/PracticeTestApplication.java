@@ -3,14 +3,14 @@ package nus.edu.iss.practicetest;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.io.StringReader;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.time.format.DateTimeFormatter;
+
 import java.util.Date;
 import java.util.HashMap;
-import java.util.LinkedList;
-import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,6 +18,8 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.core.io.Resource;
 import org.springframework.data.redis.core.HashOperations;
 import org.springframework.data.redis.core.RedisTemplate;
 
@@ -27,7 +29,6 @@ import jakarta.json.JsonObject;
 import jakarta.json.JsonObjectBuilder;
 import jakarta.json.JsonReader;
 import jakarta.json.JsonValue;
-import nus.edu.iss.practicetest.model.Todo;
 import nus.edu.iss.practicetest.utils.Util;
 
 
@@ -47,9 +48,10 @@ public class PracticeTestApplication implements CommandLineRunner{
 	@Override
 	public void run(String... args) throws Exception {
 		
-		String filePathName = "/Users/jupitoria/Desktop/TFIP/MOD2/SSF_Practice_Workshop/practice-test/todos.txt";
-		
-		BufferedReader br = new BufferedReader(new FileReader(filePathName));
+		// String filePathName = "src/main/resources/todos.txt";
+		Resource resource = new ClassPathResource("todos.txt");
+		InputStream inputStream = resource.getInputStream();
+		BufferedReader br = new BufferedReader(new InputStreamReader(inputStream));
 		StringBuilder strbuilder = new StringBuilder();
 		String line = "";
 		while ((line = br.readLine()) != null) {
@@ -59,7 +61,7 @@ public class PracticeTestApplication implements CommandLineRunner{
 
 		// clean up the json txt file data
 		String jsonFile = strbuilder.toString().replaceAll("[“”]", "\"").replace((char) 160, ' ');
-
+		System.out.println(jsonFile);
 
 		// read using jsonarray put into hashmap ready to save to redis
 		JsonReader reader = Json.createReader(new StringReader(jsonFile));

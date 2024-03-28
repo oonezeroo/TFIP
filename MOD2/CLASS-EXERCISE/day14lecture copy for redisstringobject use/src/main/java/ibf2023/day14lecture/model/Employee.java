@@ -58,7 +58,7 @@ public class Employee {
 
     public Employee(String firstName, String lastName, Date birthday, Integer salary, String email,
             String phoneNo, Integer postalCode) {
-        this.id = id;
+        
         this.firstName = firstName;
         this.lastName = lastName;
         this.birthday = birthday;

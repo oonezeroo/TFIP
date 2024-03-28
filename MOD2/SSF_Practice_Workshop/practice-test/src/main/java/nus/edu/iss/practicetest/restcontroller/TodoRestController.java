@@ -1,19 +1,19 @@
 package nus.edu.iss.practicetest.restcontroller;
 
-import java.util.ArrayList;
+
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import jakarta.servlet.http.HttpSession;
-import nus.edu.iss.practicetest.model.Login;
+
 import nus.edu.iss.practicetest.model.Todo;
 import nus.edu.iss.practicetest.service.TodoService;
 
@@ -28,10 +28,13 @@ public class TodoRestController {
     @GetMapping("/list")
     public ResponseEntity<List<Todo>> getEntireList(){
         List<Todo> todoList = todoService.getEntireList();
-        for (Todo todo : todoList) {
-            System.err.println("Resssstttttt: " + todo.getName());
-        }
         return ResponseEntity.ok().body(todoList);
+    }
+
+    @GetMapping("/list/filter")
+    public ResponseEntity<List<Todo>> getListByStatus(String status){
+        List<Todo> listByStatus = todoService.getListByStatus(status);
+        return ResponseEntity.ok().body(listByStatus);
     }
     
 
@@ -41,10 +44,23 @@ public class TodoRestController {
         return ResponseEntity.ok("Todo added successfully");
     }
 
-    @GetMapping("/login")
-    public String goLoginPage(@ModelAttribute("login") Login newLogin, Model model){
-        model.addAttribute("newLogin", new Login());
-        return "login";
+    @DeleteMapping("/delete/success/{id}")
+    public ResponseEntity<String> deleteTodo(@PathVariable("id") String id){
+        todoService.deleteTodo(id);
+        return ResponseEntity.ok("Todo deleted successfully");
     }
+
+    @GetMapping("edit/{id}")
+    public ResponseEntity<Todo> getOneTodo(@PathVariable("id") String id){
+        Todo todo = todoService.getOneTodo(id);
+        return ResponseEntity.ok().body(todo);
+    }
+
+    @PutMapping("/edit/{id}/success")
+    public ResponseEntity<String> updateTodo(@PathVariable("id") String id, Todo todo){
+        todoService.editTodo(id, todo);
+        return ResponseEntity.ok("Todo updated successfully");
+    }
+   
 
 }

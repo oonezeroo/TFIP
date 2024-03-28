@@ -11,53 +11,53 @@
     <div  style="padding: 50px; " >
         <h1 style="text-align: center;">Edit profile</h1>
         <div class="container">
-    <form th:action="@{/employees/edit/{email}/submitted(email=${editemployee.email})}"  method="put" th:object="${editemployee}">
-        <!-- <input type="hidden" name="_method" value="put"> -->
+    <form th:action="@{/employees/edit/{email}/submitted(email=${editemployee.email})}"  th:method="put" th:object="${editemployee}">
+        
         <div class="mb-3">
             <label for="firstname" class="form-label">First name</label>
-            <input type="text" name="firstName"  th:field="*{firstName}" th:value="${editemployee.firstName}" class="form-control">
+            <input type="text" name="firstName"  th:field="*{firstName}"  class="form-control">
         </div>
 
         <div class="alert alert-danger" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></div>
 
         <div class="mb-3">
             <label for="lastname" class="form-label">Last name</label>
-            <input type="text" name="lastName"  th:field="*{lastName}"  th:value="${editemployee.lastName}" class="form-control">
+            <input type="text" name="lastName"  th:field="*{lastName}"   class="form-control">
         </div>
 
         <div class="alert alert-danger" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></div>
 
         <div class="mb-3">
             <label for="birthday" class="form-label">Birthday</label>
-            <input type="date" name="birthday"  th:field="*{birthday}" th:value="${editemployee.birthday}"  class="form-control">
+            <input type="date" name="birthday"  th:field="*{birthday}"  class="form-control">
         </div>
 
         <div class="alert alert-danger" th:if="${#fields.hasErrors('birthday')}" th:errors="*{birthday}"></div>
 
         <div class="mb-3">
             <label for="salary" class="form-label">Salary</label>
-            <input type="number" name="salary"  th:field="*{salary}" th:value="${editemployee.salary}"  class="form-control">
+            <input type="number" name="salary"  th:field="*{salary}"   class="form-control">
         </div>
 
         <div class="alert alert-danger" th:if="${#fields.hasErrors('salary')}" th:errors="*{salary}"></div>
 
         <div class="mb-3">
             <label for="email" class="form-label">Email</label>
-            <input type="email" name="email"  th:field="*{email}"  th:value="${editemployee.email}"  class="form-control">
+            <input type="email" name="email"  th:field="*{email}"   class="form-control">
         </div>
 
         <div class="alert alert-danger" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
 
         <div class="mb-3">
             <label for="phoneNo" class="form-label">Phone no.</label>
-            <input type="text" name="phoneNo"  th:field="*{phoneNo}"   th:value="${editemployee.phoneNo}" class="form-control">
+            <input type="text" name="phoneNo"  th:field="*{phoneNo}"    class="form-control">
         </div>
 
         <div class="alert alert-danger" th:if="${#fields.hasErrors('phoneNo')}" th:errors="*{phoneNo}"></div>
 
         <div class="mb-3">
             <label for="postalCode" class="form-label">Postal Code</label>
-            <input type="number" name="postalCode"  th:field="*{postalCode}"  th:value="${editemployee.postalCode}"  class="form-control">
+            <input type="number" name="postalCode"  th:field="*{postalCode}"  class="form-control">
         </div>
 
         <div class="alert alert-danger" th:if="${#fields.hasErrors('postalCode')}" th:errors="*{postalCode}"></div>

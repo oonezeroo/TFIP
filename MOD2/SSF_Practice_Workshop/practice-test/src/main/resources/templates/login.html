@@ -23,7 +23,7 @@
    
 <div class="container">
 
-    <form th:action="@{/todo/login/success}" method="post" th:object="${newLogin}">
+    <form th:action="@{/todo/login/success}" method="post" th:object="${login}">
 
         <div class="mb-3">
             <label for="login_name" class="form-label">Login with fullname</label>
@@ -37,7 +37,7 @@
             <input type="number" name="age"  th:field="*{age}" class="form-control">
         </div>
 
-        <div class="alert alert-danger" th:if="${#fields.hasErrors('age')}" th:errors="*{age}"></div>
+        
 
         <div>
             <button type="submit" class="btn btn-primary"> Login </button>

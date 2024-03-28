@@ -15,6 +15,27 @@
             <div style="padding: 30px;">
                 <a class="btn btn-primary" th:href="@{/todo/add}" style="text-align: center;" >Add more todo</a>
             </div>
+
+            <div style="padding: 30px;">
+                <form action="/todo/logout/success" method="post">
+                    <button type="submit" class="btn btn-primary">Logout</button>
+                </form>
+            </div>
+
+
+            <div style="padding-top: 30px;  padding-left: 30px;">
+                <form th:action="@{/todo/list/filter}" method="get">
+                    <label for="status">Status:</label>
+                    <select name="status" id="status">
+                      <option value="all">All</option>
+                      <option value="pending">Pending</option>
+                      <option value="in_progress">In_progress</option>
+                      <option value="completed">Completed</option>
+                    </select>
+                    
+                    <input type="submit" value="Filter">
+                  </form>
+            </div>
             
 
             <h3  style="padding: 30px;" th:if="${#lists.isEmpty(todolist)}">No task</h3>
@@ -31,24 +52,14 @@
                 <th>Status</th>
                 <th>Created at</th>
                 <th>Updated at</th>
+                <th>Actions</th>
             </tr>
 
             <div th:if="${#lists.isEmpty(todolist)}">
                 <h3>Your todo list is empty</h3>
              </div>
 
-             <div class="container" style="padding: 30px;">
-                <label for="statusFilter"> Filter by status</label>
-
-                <select id="statusFilter" th:each="filter: ${filters}">
-                    <option value="All" >All</option>
-                    <option value="Pending">Pending</option>
-                    <option value="Started">Started</option>
-                    <option value="Progress">Progress</option>
-                    <option value="Completed">Completed</option>
-                </select>
-
-             </div>
+        
              
 
             <tr th:each="task: ${todolist}" class="taskRow">
@@ -58,24 +69,20 @@
                 <td th:text="${#dates.format(task.due_date, 'EEE, MM/dd/yyyy')}"></td>
                 <td th:text="${task.priority_level}"></td>
                 <td th:text="${task.status}"></td>
-                <td th:text="${filter.get('Pending') != null} ? ' ' : ${task.get('Pending')}"></td>
                 <td th:text="${#dates.format(task.created_at, 'EEE, MM/dd/yyyy')}"></td>
                 <td th:text="${#dates.format(task.updated_at, 'EEE, MM/dd/yyyy')}"></td>
+                <td>
+                    <form th:action="@{/todo/delete/success/{id}(id=${task.id})}" th:method="delete"><button class="btn btn-danger" type="submit">Delete</button> </form>
+                    
+                    <button class="btn btn-primary" ><a th:href="@{/todo/edit/{id}(id=${task.id})}" style="color: white;">Edit</a></button>
+                </td>
+                
             </tr>
         </table>
     </div>
     </div>
 
-    <script>
-        const filterTask = (status) =>{
-            const rows = document.getElementById('taskRow');
-            if (status == 'All') {
-                for (row of rows){
-                    
-                }
-            }
-        }
-    </script>
+   
 
 
  <!--animation from bootstrap-->

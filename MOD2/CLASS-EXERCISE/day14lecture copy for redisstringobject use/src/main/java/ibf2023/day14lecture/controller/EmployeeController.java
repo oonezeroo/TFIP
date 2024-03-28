@@ -70,7 +70,7 @@ public class EmployeeController {
      public String deleteEmployee(@PathVariable("email") String email) throws FileNotFoundException{
         Employee employee = employeeRepo.findbyEmail(email);
 
-        Boolean isDeleted = employeeRepo.deleteEmployee(employee);
+        employeeRepo.deleteEmployee(employee);
 
         return "redirect:/employees/list"; // bring back to the EmployeeList() to retrieve data and update the list
      }
