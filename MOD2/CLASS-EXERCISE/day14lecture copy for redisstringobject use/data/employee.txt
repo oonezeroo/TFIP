@@ -1,2 +1,0 @@
-Employee [id=null, firstName=fasdfa, lastName=fasdfas, birthday=Thu Sep 09 00:00:00 SGT 1999, salary=9999, email=ju@gmail.com, phoneNo=88889999, postalCode=777888]
-Employee [id=null, firstName=karaoke, lastName=Momomo, birthday=Sat Aug 08 00:00:00 SGT 1998, salary=8888, email=ju@gmail.com, phoneNo=88887777, postalCode=777888]
