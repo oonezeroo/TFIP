@@ -1,4 +1,4 @@
-package vttp2023.ssf.day19.day19.Service;
+package main.java.vttp2023.ssf.day19.day19.Service;
 
 import org.springframework.stereotype.Service;
 
