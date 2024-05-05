@@ -1,0 +1,58 @@
+Map<Integer, List<String>> pokemonMap = new HashMap<>();
+
+// Assuming you have the list of Pokémon and their quantities in a String array
+String[] pokemonList = {
+    "3* Garbodor", "3* Gengar", "2* Swalot",  // ... (remaining Pokémon and quantities)
+};
+
+for (String pokemon : pokemonList) {
+    String[] parts = pokemon.split("\\*");  // Split the string to separate quantity and Pokémon
+    int quantity = Integer.parseInt(parts[0]);
+    String name = parts[1].trim();
+
+    if (!pokemonMap.containsKey(quantity)) {
+        pokemonMap.put(quantity, new ArrayList<>());
+    }
+    pokemonMap.get(quantity).add(name);
+}
+
+
+
+        // List<String> values = new ArrayList<>();
+        // int intKey = 0;
+        // String value = null;
+        // for (int i = 1; i < csv.size(); i++) {
+        // String key = csv.get(i).substring(0, 1);
+        // System.out.println(key);
+        // intKey = Integer.parseInt(key);
+        // value = csv.get(i).substring(2);
+        // System.out.println(value);
+        // if (!values.contains(value)){
+
+        // }
+        // values.add(value);
+        // System.out.println(retrievedStack);
+        // }
+
+        // read csv file content, store in string list array
+BufferedReader br = new BufferedReader(new FileReader(fullPathFilename));
+List<String> csvList = new ArrayList<>();
+String line = "";
+String[] lines = null;
+try {
+    while ((line = br.readLine()) != null) {
+        lines = line.split(",");
+        // process the line or add it to the csvList
+    }
+} catch (IOException e) {
+    // handle the exception
+} finally {
+    try {
+        br.close(); // close the BufferedReader
+    } catch (IOException e) {
+        // handle the exception
+    }
+}
+
+
+(1) View list of Pokemon in selected stack\n(2) Find next 5 stars Pokemon occurence\n(3) Create new pokemon stack and save (append) to csv file\n(4) Print distinct Pokemon and cards count\n(q) to exit program 

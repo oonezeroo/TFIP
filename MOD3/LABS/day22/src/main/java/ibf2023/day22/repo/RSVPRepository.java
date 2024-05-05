@@ -33,6 +33,7 @@ public class RSVPRepository implements RSVPQueries {
     public List<RSVP> findRSVPByName(String name) {
         List<RSVP> result = new LinkedList<RSVP>();
 
+        name = "%" + name + "%";
         final SqlRowSet rs = template.queryForRowSet(GET_RSVP_BY_NAME, name);
 
         while (rs.next()) {

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   
+    <title>Book details</title>
+  </head>
+  <body>
+
+    <div>
+        <div>
+            <h1 style="padding-top: 30px;  padding-left: 30px;">Book details</h1>
+           
+
+        
+
+        </div>
+        <div th:unless="${#lists.isEmpty(book)}" style="padding: 30px;">
+        <table class="table" >
+            <tr>
+                <th>Book ID</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Average rating</th>
+                <th>Language</th>
+                <th>Number of Pages</th>
+                <th>Number of ratings</th>
+                <th>Number of reviews</th>
+                <th>Publication date</th>
+                <th>Publisher</th>
+               
+            </tr>
+
+            <div th:if="${#lists.isEmpty(book)}">
+                <h3>Book listing is empty</h3>
+             </div>
+
+        
+             
+
+            <tr th:each="b : ${book}" class="taskRow">
+                <td th:text="${b.id}"></td>
+                <td th:text="${b.title}"></td>
+                <td th:text="${b.authors}"></td>
+                <td th:text="${b.averageRating}"></td>
+                
+                <td th:text="${b.language}"></td>
+                <td th:text="${b.numPages}"></td>
+                <td th:text="${b.ratingsCount}"></td>
+                <td th:text="${b.reviewCount}"></td>
+                <td th:text="${b.publicationDate}"></td>
+                <td th:text="${b.publisher}"></td>
+               
+             
+               
+                
+            </tr>
+
+            
+        </table>
+        <a href="/"><button class="btn btn-primary">Back</button></a>
+    </div>
+    </div>
+
+   
+
+
+ <!--animation from bootstrap-->
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+  </body>
+</html>
+

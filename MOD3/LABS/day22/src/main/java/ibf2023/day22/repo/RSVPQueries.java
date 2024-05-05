@@ -15,7 +15,7 @@ public interface RSVPQueries {
                         """;
 
         public static final String GET_RSVP_BY_NAME = """
-                        select * from rsvp where full_name like CONCAT('%', ?, '%');
+                        select * from rsvp where full_name like ?;
                         """;
 
         public static final String INSERT_RSVP = """

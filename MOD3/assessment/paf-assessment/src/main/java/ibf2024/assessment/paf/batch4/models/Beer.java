@@ -1,0 +1,75 @@
+package ibf2024.assessment.paf.batch4.models;
+
+import org.springframework.jdbc.support.rowset.SqlRowSet;
+
+// DO NOT MODIFY THIS FILE.
+
+public class Beer {
+
+	private int beerId;
+	private String beerName;
+	private String beerDescription;
+
+	private int breweryId;
+	private String breweryName;
+
+	private String styleName;
+
+	public int getBeerId() {
+		return beerId;
+	}
+	public void setBeerId(int beerId) {
+		this.beerId = beerId;
+	}
+	public String getBeerName() {
+		return beerName;
+	}
+	public void setBeerName(String beerName) {
+		this.beerName = beerName;
+	}
+	public String getBeerDescription() {
+		return beerDescription;
+	}
+	public void setBeerDescription(String beerDescription) {
+		this.beerDescription = beerDescription;
+	}
+	public int getBreweryId() {
+		return breweryId;
+	}
+	public void setBreweryId(int breweryId) {
+		this.breweryId = breweryId;
+	}
+	public String getBreweryName() {
+		return breweryName;
+	}
+	public void setBreweryName(String breweryName) {
+		this.breweryName = breweryName;
+	}
+
+	public String getStyleName() {
+		return styleName;
+	}
+	public void setStyleName(String styleName) {
+		this.styleName = styleName;
+	}
+
+
+
+	@Override
+	public String toString() {
+		return "Beer [beerId=" + beerId + ", beerName=" + beerName + ", beerDescription=" + beerDescription
+				+ ", breweryId=" + breweryId + ", breweryName=" + breweryName + ", styleName=" + styleName + "]";
+	}
+	public static Beer toBeerObject(SqlRowSet rs){
+		Beer beer = new Beer();
+		beer.setBeerId(rs.getInt("beer_id"));
+		beer.setBeerName(rs.getString("beer_name"));
+		beer.setBeerDescription(rs.getString("beer_description"));
+		beer.setBreweryId(rs.getInt("brewery_id"));
+		beer.setBreweryName(rs.getString("brewery_name"));
+		beer.setStyleName(rs.getString("style_name"));
+		return beer;
+	}
+
+
+}
