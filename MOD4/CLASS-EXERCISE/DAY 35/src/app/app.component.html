@@ -1,0 +1,18 @@
+<h1>My SPA</h1>
+
+<h2>
+  <a [routerLink]="['/cat']">Cat</a> 
+
+  <button type="button" (click)="bigCat()" >Big cat</button>
+
+  <button type="button" (click)="polarBear()" >Polar bear</button>
+
+
+  @for (breed of dogBreeds; track $index) {
+    <a [routerLink]="['/dog', breed]" style="margin: 5px;">{{breed | titlecase}}</a> 
+  }
+</h2>
+
+<div class="box">
+  <router-outlet></router-outlet>
+</div>

@@ -1,0 +1,43 @@
+<h1>Fill in the form</h1>
+
+<form [formGroup]="regForm" (submit)="process()">
+
+    <div>
+        <label>Name:</label>
+        <input type="text" formControlName="name">
+        <span  *ngIf="regForm.get('name')?.errors?.['required']" style="color: tomato;">
+            pls insert valid email
+        </span>
+       
+    </div>
+
+    <div>
+        <label>Email:</label>
+        <input type="email" formControlName="email">
+        <span  *ngIf="regForm.get('email')?.errors?.['required']" style="color: tomato;">
+            pls insert valid email
+        </span>
+    </div>
+
+    <div>
+        <label>Phone:</label>
+        <input type="number" formControlName="phone">
+        <span  *ngIf="regForm.get('phone')?.errors?.['sgPhoneNumber']" style="color: tomato;">
+            pls insert valid sg number
+        </span>
+    </div>
+
+    <div>
+        <label>DOB:</label>
+        <input type="date" formControlName="dob">
+        <span  *ngIf="regForm.get('dob')?.errors?.['inFuture']" style="color: tomato;">
+            must be in future
+        </span>
+    </div>
+
+    <div>
+        <button type="submit">Register</button>
+    </div>
+
+
+</form>

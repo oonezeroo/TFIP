@@ -1,0 +1,31 @@
+<h1>{{title}}</h1>
+
+<img [src]="image" width="100">
+
+<span>{{Input}}</span>
+
+<div>
+    <form [formGroup]="regForm" (submit)="process()">
+        <div>
+            <label for="name">Name: </label>
+            <input type="text" name="name" formControlName="name">
+        </div>
+        <span *ngIf="regForm.get('name')?.errors?.['required']" style="color: tomato;">
+            Name is required.
+        </span>
+
+        <span *ngIf="regForm.get('name')?.errors?.['nonWhiteSpace']" style="color: tomato;">
+            No space allowed.
+        </span>
+
+        <div>
+            <button type="submit" [disabled]="regForm.invalid">Submit</button>
+        </div>
+       
+
+        <div>
+            <ng-content></ng-content>
+        </div>
+    </form>
+</div>
+

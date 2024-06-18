@@ -1,0 +1,15 @@
+<form [formGroup]="form" (submit)="process()">
+    City: <input type="text" formControlName="city">
+    <button type="submit"> Get! </button>  
+</form>
+    
+<hr>
+
+<h1>Weather for {{form.value['city'] | titlecase}}</h1>
+        
+<div *ngFor="let w of weatherData">
+    <div><h2>Main: {{w.main}}</h2></div> 
+    <div><h2>Description: {{w.description}}</h2></div>
+    <div><h2>Icon: </h2><img src="https://openweathermap.org/img/wn/{{w.icon}}@2x.png" alt="icon"></div>
+</div>
+    

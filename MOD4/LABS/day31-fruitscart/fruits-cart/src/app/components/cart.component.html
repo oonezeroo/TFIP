@@ -1,0 +1,9 @@
+<h2>cart</h2>
+@if (contents.length> 0){<ol>
+    @for (i of contents; let idx = $index; track idx){
+        <li (click)="remove(idx)">{{i}}</li>
+    }
+</ol>}
+
+
+    

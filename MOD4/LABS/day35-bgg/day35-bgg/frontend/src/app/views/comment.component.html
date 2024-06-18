@@ -1,0 +1,34 @@
+@if (comments$ | async; as comments) {
+
+  <h1>{{ comments.name }}</h1>
+
+  <img [src]="comments.image" alt="">
+
+  <div>
+    Year: <p>{{ comments.year }}</p>
+
+  </div>
+    
+
+  <div> 
+    Rating: <p>{{ comments.rating }}</p>
+  </div>
+
+  <div>
+    Ranking: <p>{{ comments.ranking }}</p>
+  </div>
+
+  comments: 
+
+  <div *ngIf="comments.comments.length > 0; else noComments">
+    <div *ngFor="let c of comments.comments">
+      {{c}}
+    </div>
+  </div>
+
+  <ng-template #noComments>
+    <h5>no comments</h5>
+  </ng-template>
+ 
+  
+}

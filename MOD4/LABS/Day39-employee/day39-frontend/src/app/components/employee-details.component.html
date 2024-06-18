@@ -1,0 +1,19 @@
+<h1>Employee Details</h1>
+<table border="3">
+    <tr>
+        <th>First name</th>
+        <th>Last name</th>
+        <th>Email</th>
+        <th>Profile Picture</th>
+    </tr>
+    <tr *ngFor="let employee of employee">
+        <td>{{employee.firstname}}</td>
+        <td>{{employee.lastname}}</td>
+        <td>{{employee.email}}</td>
+        <td><img src="{{employee.profilepic}}" width="100"></td>
+    </tr>
+</table>
+
+<br>
+
+<button type="button" [routerLink]="['/employee-list']">Back to listing</button>

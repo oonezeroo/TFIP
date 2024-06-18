@@ -1,0 +1,7 @@
+<h2>{{formStatus}}</h2>
+<form [formGroup]="form" (submit)="process()">
+
+name: <input type="text" formControlName="name">
+<button>process</button>
+
+</form>

@@ -1,0 +1,39 @@
+<h1>HELLO WORLD</h1>
+<h1>{{title | titlecase}}</h1>
+
+<!-- <h2>with *ngFor - structural directive method</h2>
+<app-my-image *ngFor="let i of imgs" [imageUrl]="i"></app-my-image> -->
+<!-- <app-my-image *ngFor="let i of imgs; let idx = index" [imageUrl]="i" [caption]="'image number' + idx"></app-my-image> -->
+
+
+<!-- <h3 *ngIf="(imgs.length % 2) == 0">You have Even no. of images using ngif</h3>
+<h3 *ngIf="(imgs.length % 2) != 0">You have Odd no. of images using ngif</h3> -->
+
+
+
+
+<h2>With at for - directive method</h2>
+<!-- @for (i of imgs; track idx; let idx = $index) { -->
+@for (i of imgs; track $index) {
+  <app-my-image [imageUrl]="i"></app-my-image>
+}
+
+
+<!-- @if ((imgs.length) % 2 ==0) {
+  <h3>You have Even no. of images using atif</h3>
+} @else {
+  <h3>You have Odd no. of images using atif</h3>
+} -->
+
+
+<ng-container *ngIf="(imgs.length % 2) === 0">
+  <h3>You have EVEN number of pictures</h3>
+</ng-container>
+<ng-container *ngIf="(imgs.length % 2) !== 0">
+  <h3>You have ODD number of pictures</h3>
+</ng-container>
+
+<app-my-image></app-my-image>
+<app-my-image imageUrl="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMp2QN2WCx7VRAXuJme-AcdxJJeXRSM3obFhXX_uIKvQ&s" (onFigureClicked)="handleClick($event)"></app-my-image>
+<app-my-image [imageUrl]="rainbow" caption="this is attr caption" (onFigureClicked)="handleClick($event)"></app-my-image>
+<app-my-image [caption]="title"></app-my-image>

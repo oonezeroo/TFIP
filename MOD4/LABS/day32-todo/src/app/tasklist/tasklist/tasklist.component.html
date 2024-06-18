@@ -1,0 +1,24 @@
+<div class="container">
+<h1>Task list</h1>
+
+
+    @for (todo of todoList; let idx = $index; track idx;) {
+        <div *ngIf="!todo.status">
+          
+        <input type="checkbox" id="task-{{idx}}" name="task-{{idx}}" [(ngModel)]="todo.status">
+        <label for="task-{{idx}}">
+        
+            <span>Description: {{todo.description}} </span> ,
+            <span>Priority: {{todo.priority}}  </span> ,
+            <span>Due: {{todo.due}}  </span>
+            
+            <button (click)="onDelete(idx)">Delete</button> 
+            <button (click)="onEdit(idx)">Edit</button>
+
+    </label>
+</div>
+}
+
+    
+
+</div>

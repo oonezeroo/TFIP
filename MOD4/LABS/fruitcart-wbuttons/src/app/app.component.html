@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping</title>
+</head>
+<body>
+  
+  <h1>Add items to cart</h1>
+
+  <div class="parent">
+
+    <div class="child1">
+      <h2>Inventory</h2>
+      <app-inventory [Inventories]="images" (onSelection)="addToCart($event)"></app-inventory>
+    </div>
+    <div class="child2">
+      <h2>Cart</h2>
+      <app-cart [myCart]="cart" (onRemove)="removeItem($event)"></app-cart>
+    </div>
+    </div>
+
+</body>
+</html>

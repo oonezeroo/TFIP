@@ -1,0 +1,12 @@
+
+<div *ngFor="let u of uploads">
+    name:
+    <div>{{u.name}}</div>
+    <br>
+    comments:
+    <div>{{u.comments}}</div>
+    <br>
+    <div>
+        <img [src]="u.image" alt="">
+    </div>
+</div>

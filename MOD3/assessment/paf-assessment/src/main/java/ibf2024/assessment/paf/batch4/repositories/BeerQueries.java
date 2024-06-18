@@ -2,7 +2,12 @@ package ibf2024.assessment.paf.batch4.repositories;
 
 public class BeerQueries {
     public static final String SQL_SELECT_STYLE_COUNT = """
-            select s.id, s.style_name, count(*) as beer_count from beers b left join styles s on b.style_id = s.id where s.style_name is not null group by s.style_name, s.id order by beer_count desc, s.style_name asc;
+            select s.id, s.style_name, count(*) as beer_count 
+            from beers b 
+            left join styles s 
+            on b.style_id = s.id 
+            where s.style_name is not null 
+            group by s.style_name, s.id order by beer_count desc, s.style_name asc;
                 """;
 
     public static final String SQL_SELECT_BEERS_BY_STYLEID = """

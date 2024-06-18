@@ -1,0 +1,18 @@
+
+<h2>Poloar Bear</h2>
+
+<div>
+  <img [src]="image" width="400" [routerLink]="['/']">
+
+    <h3>Subscribe to newsletter</h3>
+  <form [formGroup]="form" (ngSubmit)="subscribe()">
+    <label for="email">Your email</label>
+    <input type="text" name="email" size="30" placeholder="A valid email" >
+    <button type="submit">Subscribe</button>
+  </form>
+
+  invalid: {{form.invalid}}
+  pristine: {{form.pristine}}
+  dirty: {{form.dirty}}
+</div>
+

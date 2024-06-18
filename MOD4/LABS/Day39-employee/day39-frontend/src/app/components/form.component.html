@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee form</title>
+</head>
+<body>
+    
+    <h1>Employee form</h1>
+<form enctype="multipart/form-data" [formGroup]="form" (ngSubmit)="submit()">
+
+    <div>
+        <label for="firstname">First Name: </label>
+        <input type="text" formControlName="firstname">
+    </div>
+    <br>
+    <div>
+        <label for="lastname">Last Name: </label>
+        <input type="text" formControlName="lastname">
+    </div>
+    <br>
+    <div>
+        <label for="email">Email: </label>
+        <input type="text" formControlName="email">
+    </div>
+    <br>
+    <div>
+        <label for="file">File: </label>
+        <input type="file" formControlName="file" (change)="onFileChange($event)">
+    </div>
+    <br>
+    <div>
+        <button type="submit">Submit</button>
+    </div>
+
+</form>
+
+
+
+
+</body>
+</html>

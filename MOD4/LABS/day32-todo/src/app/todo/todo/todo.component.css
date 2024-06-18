@@ -1,0 +1,9 @@
+.radio-group {
+    display: flex;
+    gap: 10px; 
+    align-items: center;
+  }
+  .radio-group .form-check {
+    margin-bottom: 0; 
+  }
+  

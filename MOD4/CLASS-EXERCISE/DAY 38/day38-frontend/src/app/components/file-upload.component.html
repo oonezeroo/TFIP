@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   
+    
+    <div class="container"> 
+        <h1>File upload on Angular</h1>
+
+        <div class="form-container">
+
+            <form [formGroup]="form" (submit)="submit()">
+                
+                <label for="file">File: </label>
+                <input type="file" name="file" formControlName="file" id="file" class="form-control" (change)="onFileSelected($event)">
+                <div *ngIf="f['file'].invalid && f['file'].touched" class="alert alert-danger">
+                    <div *ngIf="f['file'].errors && f['file'].errors['required']">
+                        File is required
+                    </div>
+                </div>
+            
+                <button type="submit" [disabled]="form.invalid" class="btn btn-primary">Submit</button>
+            </form>
+        </div>
+    </div>
+
+
+</body>
+</html>

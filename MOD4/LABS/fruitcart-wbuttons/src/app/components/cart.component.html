@@ -1,0 +1,6 @@
+<ul>
+    @for (item of myCart; let idx = $index; track idx) {
+        <li>{{ item }} <button (click)="remove(idx)">remove</button> </li>
+        
+    }
+</ul>

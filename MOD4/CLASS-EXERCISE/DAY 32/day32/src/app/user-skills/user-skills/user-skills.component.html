@@ -1,0 +1,41 @@
+
+<div class="mb-3">
+
+    <form [formGroup]="skillForm" (ngSubmit)="onSubmit()">
+        
+          <label for="fullname"> Name </label>
+          <input type="text" formControlName="name" id="name"/>
+    
+         <br>
+         <br>
+
+          <button type="button" class="btn btn-primary" (click)="addSkill()">Add skills</button>
+          
+        <br>
+        <br>
+      
+          <div class="mb-3" formArrayName="skills">
+            <div *ngFor="let skill of getSkills().controls; let i = index">
+              <div  [formGroupName]="i">
+                
+                <div class="col mb-3">
+                    Skills
+                    <input type="text" formControlName="Skills" /> 
+                </div>
+                <div class="col mb-3">
+                    Experience  
+                    <input type="text" formControlName="Experience"/>
+                </div>
+              
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <button type="submit" class="btn btn-primary">Submit</button>
+          </div>
+      
+      </form>
+
+</div>
+

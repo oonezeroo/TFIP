@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee update form</title>
+</head>
+<body>
+    
+    <h1>Update profile</h1>
+    
+<form  [formGroup]="editForm" (ngSubmit)="submitUpdate()" method="put">
+
+    <div>
+        <label for="firstname">First Name: </label>
+        <input type="text" formControlName="firstname" id="firstname">
+    </div>
+    <br>
+    <div>
+        <label for="lastname">Last Name: </label>
+        <input type="text" formControlName="lastname" id="lastname">
+    </div>
+    <br>
+    <div>
+        <label for="email">Email: </label>
+        <input type="text" formControlName="email" id="email">
+    </div>
+  
+ 
+    <br>
+    <div>
+        <button type="submit">Update</button>
+    </div>
+
+</form>
+
+
+
+
+</body>
+</html>

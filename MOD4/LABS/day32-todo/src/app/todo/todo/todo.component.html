@@ -1,0 +1,90 @@
+<div class="container">
+  <h1>Todo</h1>
+
+  <form [formGroup]="todoForm" (ngSubmit)="processTodoForm()">
+
+    <div class="mb-3">
+      <button type="button" class="btn btn-primary" (click)="insertMoreTodo()" *ngIf="!editMode">
+        Add as many todos as you like
+      </button>
+    </div>
+
+    <div class="mb-3" formArrayName="todos">
+      <table>
+        <tbody>
+          <tr *ngFor="let todo of todoArray.controls; let i = index" [formGroupName]="i">
+            <td>
+
+              <div class="mb-3">
+                <label for="description">Description</label>
+                <input type="text" class="form-control" formControlName="description"/>
+              </div>
+
+              <div class="row">
+                <span class="alert alert-danger" *ngIf="todo.get('description')?.errors?.['required']">
+                  Please write something
+                </span>
+              </div>
+
+
+              <div class="mb-3">
+                <label class="my-1 mr-2" for="priority">Priority</label>
+                <div class="radio-group">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" formControlName="priority" value="high"/>
+                    <label class="form-check-label"> high </label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" formControlName="priority" value="medium"/>
+                    <label class="form-check-label"> medium </label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" formControlName="priority" value="low"/>
+                    <label class="form-check-label"> low </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <span class="alert alert-danger" *ngIf="todo.get('priority')?.errors?.['required']">
+                  This is required
+                </span>
+              </div>
+
+
+              <div class="mb-3">
+                <label for="due">Due</label>
+                <input type="date" class="form-control" formControlName="due" />
+              </div>
+
+              <div class="row">
+                <span class="alert alert-danger" *ngIf="todo.get('due')?.errors?.['required']">
+                  Please choose a date
+                </span>
+                <span class="alert alert-danger" *ngIf="todo.get('due')?.errors?.['cannotBePast']">
+                  Cannot be in the past
+                </span>
+              </div>
+
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mb-3">
+      <button type="submit" class="btn btn-primary" [disabled]="todoForm.invalid" *ngIf="!editMode">
+        Add
+      </button>
+    </div>
+
+    <div class="mb-3">
+      <button type="submit" class="btn btn-primary" [disabled]="todoForm.invalid" *ngIf="editMode" (click)="updateEditedTodo()">
+        Update
+      </button>
+      <button type="submit" class="btn btn-danger" *ngIf="editMode" (click)="cancelEdit()">
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>

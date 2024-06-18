@@ -1,0 +1,23 @@
+<div class="split">
+  <h2>List of Projects</h2>
+  <div class="split">
+    <button type="button" (click)="persist()">Persist</button>
+
+    <button type="button" [routerLink]="['/task']">Add Project</button>
+  </div>
+</div>
+
+<div *ngIf="projectInfoP$ | async as infos">`
+<h3 *ngFor="let info of projectInfoP$ | async"> 
+  {{info.projectName | uppercase}} ({{info.taskCount}})
+</h3>
+</div>
+
+
+<hr> 
+
+<h3 *ngFor="let p of projectInfoP$ | async">
+{{p.projectName | uppercase}} ({{p.taskCount}})
+<button type="button" (click)="deleteProject(p.id)">X</button>
+</h3>
+

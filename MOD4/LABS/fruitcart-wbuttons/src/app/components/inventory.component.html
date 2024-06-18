@@ -1,0 +1,9 @@
+@for (item of Inventories; let idx = $index; track idx) {
+    <div>
+        <img [src]="item.url" [alt]="item.name">
+        <span>{{ item.name | titlecase }}</span>
+        <button (click)="select(idx)">add</button>
+    </div>
+}@empty {
+    <h2>No items in inventory</h2>
+}

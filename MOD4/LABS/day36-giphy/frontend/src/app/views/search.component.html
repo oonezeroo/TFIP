@@ -1,0 +1,24 @@
+<h2>Search terms: <code>{{q}}</code></h2>
+
+<div>
+    <button type="button" [routerLink]="['/']">Back</button>
+    <button type="button" (click)="save()"> Save</button>
+</div>
+
+
+<hr>
+
+<div *ngIf="result$ | async as result">
+    <div *ngIf="result.urls.length > 0 ; else noResult">
+    
+        <picture *ngFor="let url of result.urls">
+            <img [src]="url">
+        </picture>
+
+    </div>
+    
+</div>
+
+<ng-template #noResult>
+    <h2> No gifs found</h2>
+</ng-template>

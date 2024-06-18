@@ -1,0 +1,31 @@
+
+<h1>Employee list</h1>
+
+<table border="3" *ngIf="employees.length > 0; else noResult">
+    <tr>
+        <th>First name</th>
+        <th>Last name</th>
+        <th>Email</th>
+        <th>Profile Picture</th>
+        <th>Actions</th>
+    </tr>
+    <tr *ngFor="let employee of employees" >
+        <td>{{employee.firstname}}</td>
+        <td>{{employee.lastname}}</td>
+        <td>{{employee.email}}</td>
+        <td><img src="{{employee.profilepic}}" width="100"></td>
+        <td>
+            <button type="button" (click)="viewprofile(employee.id)">View</button>
+            <button type="button" (click)="updateEmployee(employee.id)">Update</button>
+            <button type="button" (click)="deleteEmployee(employee.id)">Delete</button>
+        </td>    
+    </tr>
+</table>
+
+<br>
+<button type="button" [routerLink]="['/']">Back</button>
+    
+
+<ng-template #noResult>
+    <h3>No results</h3>
+</ng-template>

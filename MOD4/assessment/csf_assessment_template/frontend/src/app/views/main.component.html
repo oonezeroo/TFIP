@@ -1,0 +1,26 @@
+<div>
+    <webcam [width]="width" [height]="height" [trigger]="trigger"
+        (imageCapture)="snapshot($event)" imageType="image/png">
+    </webcam>
+</div>
+
+<div>
+    <button type="button" (click)="snap()">Snap</button>
+</div>
+
+<form [formGroup]="ratio" >
+
+    <div>Aspect: 
+        <input  type="radio" formControlName="ratio" value="282" checked="checked" />
+        <label for="" (click)="radioClicked()"> 16:9 </label>
+        <input  type="radio" formControlName="ratio" value="375"/>
+        <label for="" (click)="radioClicked()"> 4:3 </label>
+        <input  type="radio" formControlName="ratio" value="333"/>
+        <label for="" (click)="radioClicked()"> 3:2 </label>
+        <input  type="radio" formControlName="ratio" value="500"/>
+        <label for="" (click)="radioClicked()"> 1:1 </label>
+    </div>
+</form>
+
+
+

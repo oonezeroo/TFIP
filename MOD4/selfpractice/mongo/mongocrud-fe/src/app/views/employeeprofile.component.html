@@ -1,0 +1,19 @@
+<h1>Employee Details</h1>
+<table border="3">
+    <tr>
+        <th>First name</th>
+        <th>Last name</th>
+        <th>Email</th>
+        <th>Profile Picture</th>
+    </tr>
+    <tr >
+        <td>{{employee?.firstname}}</td>
+        <td>{{employee?.lastname}}</td>
+        <td>{{employee?.email}}</td>
+        <td><img src="{{employee?.picurl}}" width="100"></td>
+    </tr>
+</table>
+
+<br>
+
+<button type="button" [routerLink]="['/employeelist']">Back to listing</button>

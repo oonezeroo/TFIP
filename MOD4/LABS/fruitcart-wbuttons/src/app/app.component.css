@@ -1,0 +1,31 @@
+*{
+    margin: 5vh;
+    padding: 1vh;
+    box-sizing: border-box;
+}
+
+.parent {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+}
+
+.child1{
+    width: 50vh;
+    height: 70vh;
+    padding: 3vh;
+    border-color: black;
+    border-style: solid;
+}
+
+.child2{
+    width: 50vh;
+    height: 70vh;
+    padding: 1vh;
+    border-color: black;
+    border-style: solid;
+}
+
+h1 {
+    text-align: center;
+}

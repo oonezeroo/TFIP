@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee form</title>
+</head>
+<body>
+    
+    <h1>Photo upload</h1>
+<form enctype="multipart/form-data" [formGroup]="form" (ngSubmit)="submit()">
+
+    <div>
+        <label for="name">Name: </label>
+        <input type="text" formControlName="name">
+    </div>
+    <br>
+    <div>
+        <label for="title">Title: </label>
+        <input type="text" formControlName="title">
+    </div>
+    <br>
+    <div>
+        <label for="comments">Comments: </label>
+        <textarea formControlName="comments"></textarea>
+    </div>
+    <br>
+    <div>
+        <label for="file">ZIP File: </label>
+        <input type="file" formControlName="file" accept=".zip,.rar,.7zip" enctype="multipart/form-data" #file>
+    </div>
+    <br>
+    <div>
+        <button type="submit">Submit</button>
+    </div>
+
+</form>
+
+
+
+
+</body>
+</html>

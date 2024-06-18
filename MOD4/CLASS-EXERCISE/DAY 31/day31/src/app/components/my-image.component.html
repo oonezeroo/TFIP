@@ -1,0 +1,12 @@
+<p>my-image works!</p>
+
+<figure>
+    <!-- attr [] binding -->
+    <img [src]="imageUrl" (click)="imageClicked($event)">
+    <!-- imageclick() is event handler -->
+</figure>
+
+<figcaption> {{ caption | titlecase | uppercase }} ({{counter}})</figcaption>
+
+<!-- alt method same as {{caption}} -->
+<!-- <figcaption [innerText]="caption"></figcaption>  -->

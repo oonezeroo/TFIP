@@ -1,0 +1,26 @@
+<h1>List</h1>
+<table border="1" *ngIf="archive.length > 0; else noResult">
+    <tr>
+        <th>Nmae</th>
+        <th>Title</th>
+        <th>Actions</th>
+      
+    </tr>
+
+    <tr *ngFor="let a of archive" >
+        <td>{{a.name}}</td>
+        <td>{{a.title}}</td>
+        <td>
+            <button type="button" (click)="view(a._id)">View</button>
+        </td>
+        
+    </tr>
+</table>
+
+<br>
+<button type="button" [routerLink]="['/']">Back</button>
+    
+
+<ng-template #noResult>
+    <h3>No results</h3>
+</ng-template>

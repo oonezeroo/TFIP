@@ -1,0 +1,4 @@
+<app-todo (saveToTasklist)="saveToTasklist($event)" [todoToEdit]="todoForEdit" (updatedTodo)="updateTaskList($event)"></app-todo>
+<hr>
+<app-tasklist [todoList]="taskList" (editTodo)="getTodoToEdit($event)"></app-tasklist>
+

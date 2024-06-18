@@ -1,0 +1,69 @@
+<form [formGroup]="form" (ngSubmit)="upload()">
+    <table>
+        <tr>
+            <td>
+                <img [src]="imageData" class="thumbnail"/>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                
+            </td>
+            <td>
+                Name:
+                <input type="text" size="30" formControlName="name"/>
+            </td>
+        </tr>
+        <tr>
+            <td>
+               
+            </td>
+            <td>
+                Comments
+                <textarea cols="30" rows="4" formControlName="comments"></textarea>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <button type="button" [routerLink]="['/']">Back</button>
+                <button type="submit">Upload</button>
+            </td>  
+        </tr>
+    </table>
+</form>
+
+<!-- 
+
+<form [formGroup]="form" (ngSubmit)="upload()">
+    <table>
+        <tr>
+            <td>
+                <img [src]="imageData" class="thumbnail"/>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <input type="file" (change)="onFileSelected($event)" multiple/>
+            </td>
+            <td>
+                Name:
+                <input type="text" size="30" formControlName="name"/>
+            </td>
+        </tr>
+        <tr>
+            <td>
+               
+            </td>
+            <td>
+                Comments
+                <textarea cols="30" rows="4" formControlName="comments"></textarea>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <button type="button" [routerLink]="['/']">Back</button>
+                <button type="submit">Upload</button>
+            </td>  
+        </tr>
+    </table>
+</form> -->

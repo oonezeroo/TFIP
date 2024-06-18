@@ -1,0 +1,14 @@
+<h2>inventory</h2>
+
+@for (i of inventories; let idx = $index; track idx){
+    
+    <div (click)="selected(idx)">
+    <!-- <div (click)="selectByName(i.name)"> -->
+        <img [src]="i.url" width="64">
+        <span>{{i.name | uppercase}}</span>
+    </div>
+    
+}@empty {
+    <h2>You have nothing to sell</h2>
+}
+    

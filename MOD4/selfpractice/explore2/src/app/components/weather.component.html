@@ -1,0 +1,27 @@
+<h1>Weather search</h1>
+
+<!-- <form [formGroup]="form" (submit)="getWeather()"> -->
+<form [formGroup]="form" (submit)="getWeatherAsPromise()">
+    <label for="q">Search: </label>
+<input type="text" name="q" formControlName="q">
+
+<div>
+    <button type="submit" [disabled]="form.invalid">Search</button>
+</div>
+</form>
+
+<hr>
+
+
+
+<div *ngIf="weatherDataP$ | async as Weather; else noResult">
+    <div *ngFor="let weather of Weather">
+        {{weather.main}}
+        {{weather.description}}
+        <img src="https://openweathermap.org/img/wn/{{weather.icon}}@2x.png">
+    </div>
+</div>
+
+<ng-template #noResult>
+    <h2>No result</h2>
+</ng-template>
